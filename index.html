@@ -20,48 +20,95 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 </head>
 <body>
 <style>
-.band{background:var(--band);padding:22px 0 16px}
+.band{background:var(--band);padding:20px 0 12px}
 h1{font-size:clamp(28px,5vw,40px);font-weight:600}
-#q{width:100%;height:54px;margin-top:14px;padding:0 16px;font-size:18px;background:var(--field);color:var(--ink);border:1.5px solid var(--line);border-radius:6px}
+.bar{position:sticky;top:0;z-index:5;background:var(--band);padding-bottom:12px}
+.bar .in{display:flex;gap:8px}
+#open{display:none}
+#q{flex:1;height:52px;padding:0 16px;font-size:18px;background:var(--field);color:var(--ink);border:1.5px solid var(--line);border-radius:6px}
 #q::placeholder{color:var(--soft)}
-.keys{display:flex;gap:5px;align-items:center;overflow-x:auto;margin-top:14px;padding:5px 3px 8px;height:196px;background:linear-gradient(var(--cord),var(--cord)) 0 calc(50% - 20px)/100% 2px no-repeat,linear-gradient(var(--cord),var(--cord)) 0 calc(50% + 17px)/100% 2px no-repeat;background-attachment:local}
+.keys{display:flex;gap:5px;align-items:center;overflow-x:auto;margin-top:14px;padding:5px 3px;overflow-y:hidden;height:190px;background:linear-gradient(var(--cord),var(--cord)) 0 calc(50% - 20px)/100% 2px no-repeat,linear-gradient(var(--cord),var(--cord)) 0 calc(50% + 17px)/100% 2px no-repeat;background-attachment:local}
 .keys button{flex:1 0 44px;border:0;border-radius:5px;background:var(--bar);color:var(--barink);font-size:15px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:0;line-height:1.15;font-weight:600;transition:height .2s}
 .keys button span{font-size:13px;font-weight:400}
 .keys button[aria-pressed=true]{background:var(--on);color:var(--onink)}
 .keys button.zero{opacity:.45}
+.keys{scrollbar-width:none}.keys::-webkit-scrollbar{display:none}
 .hint{margin:2px 0 0;font-size:14px}
+@media(max-width:700px){
+.band{padding:12px 0 8px}h1{font-size:24px}
+.bar{padding-bottom:10px;border-bottom:1px solid var(--line)}
+#q{height:46px;font-size:16px;padding:0 12px}
+#open{display:flex;align-items:center;gap:6px;height:46px;padding:0 13px;border:1.5px solid var(--line);border-radius:6px;background:var(--field);color:var(--head);font-weight:600;font-size:15px}
+#open svg{width:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+#nf:not(:empty){min-width:20px;padding:0 5px;border-radius:10px;background:var(--on);color:var(--onink);font-size:13px;line-height:20px;text-align:center}
+.keys{height:150px;margin-top:4px}
+}
 </style>
-<header class="band"><div class="in">
-<h1>PAS video finder</h1>
+<header class="band"><div class="in"><h1>PAS video finder</h1></div></header>
+<div class="bar"><div class="in">
 <input id="q" type="search" placeholder="Artist, topic or instrument" aria-label="Search videos" autocomplete="off" enterkeyhint="search">
+<button id="open" aria-expanded="false" aria-controls="panel"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M6 10.5h8M8.5 15h3"/></svg>Filters<b id="nf"></b></button>
+</div></div>
+<style>
+.shade{display:none}
+.sheet-top,.sheet-end{display:none}
+.years{background:var(--band);padding:4px 0 14px}
+.f{padding-top:16px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.row select{min-height:44px;padding:0 10px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);flex:1 1 150px;max-width:260px}
+.act{min-height:44px;padding:0 14px;border:1.5px solid var(--head);border-radius:6px;background:none;font-weight:600;color:var(--head)}
+@media(max-width:700px){
+.shade{position:fixed;inset:0;background:rgb(20 28 45/.5);z-index:8}
+#panel{display:none}
+.open .shade,.open #panel{display:block}
+.open{overflow:hidden}
+#panel{position:fixed;inset:auto 0 0;z-index:9;max-height:88dvh;overflow-y:auto;overscroll-behavior:contain;background:var(--bg);border-radius:16px 16px 0 0;box-shadow:0 -6px 30px rgb(20 28 45/.25);animation:up .2s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sheet-top{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 4px}
+.sheet-top h2{font-size:22px}
+.sheet-end{display:block;position:sticky;bottom:0;padding:12px 16px calc(14px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.sheet-end button{width:100%;min-height:48px;border:0;border-radius:8px;background:var(--head);color:var(--bg);font-weight:600}
+.years{background:none;padding:0}
+.years .hint{display:none}
+.f{padding:10px 16px 18px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.row select{max-width:none;min-height:48px}
+}
+</style>
+<div class="shade" id="shade"></div>
+<section id="panel" aria-label="Filters">
+<div class="sheet-top"><h2>Filters</h2><button class="link" id="clear2">Clear all</button></div>
+<div class="years"><div class="in">
 <div class="keys" id="years" role="group" aria-label="Filter by year"></div>
 <p class="hint">Each bar is a year, and longer bars have more videos. Tap one or several.</p>
-</div></header>
+</div></div>
+<div class="in f"><div class="row">
+<select id="kind" aria-label="Session type"><option value="">Any session type</option><option value="c">Clinics and masterclasses</option><option value="f">FUNdamentals (basics)</option><option value="s">Concerts and showcases</option><option value="p">Panels and research</option><option value="h">Hall of Fame films</option><option value="i">Oral history interviews</option></select>
+<select id="tag" aria-label="Topic"><option value="">Any topic</option></select>
+<select id="len" aria-label="Length" hidden><option value="">Any length</option><option value="0-15">Under 15 minutes</option><option value="15-40">15 to 40 minutes</option><option value="40-60">40 to 60 minutes</option><option value="60-999">Over an hour</option></select>
+<select id="mine" aria-label="Your list"><option value="">All videos</option><option value="s">Saved</option><option value="n">Not watched yet</option><option value="w">Watched</option></select>
+</div></div>
+<div class="sheet-end"><button id="done">Show videos</button></div>
+</section>
 <style>
-.f{padding-top:16px;display:grid;gap:12px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button,.act{min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:6px;background:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding-top:12px}
+.chips button{min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:6px;background:none}
 .chips button span{color:var(--soft);margin-inline-start:5px;font-size:14px}
 .chips button[aria-pressed=true]{background:var(--on);border-color:var(--on);color:var(--onink)}
 .chips button[aria-pressed=true] span{color:inherit}
-.row{display:flex;flex-wrap:wrap;gap:8px}
-.row select{min-height:44px;padding:0 10px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);flex:1 1 150px;max-width:260px}
-.act{font-weight:600;border-color:var(--head);color:var(--head)}
-@media(max-width:600px){#areas{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:3px 16px}#areas button{flex:none}}
+@media(max-width:700px){.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:10px 16px 2px}.chips::-webkit-scrollbar{display:none}.chips button{flex:none;border-radius:22px;font-size:15px}}
 </style>
 <main class="in">
-<div class="f">
 <div class="chips" id="areas" role="group" aria-label="Filter by area"></div>
-<div class="row">
-<select id="kind" aria-label="Session type"><option value="">Any session type</option><option value="c">Clinics and masterclasses</option><option value="f">FUNdamentals (basics)</option><option value="s">Concerts and showcases</option><option value="p">Panels and research</option><option value="h">Hall of Fame films</option><option value="i">Oral history interviews</option></select>
-<select id="tag" aria-label="Topic"><option value="">Any topic</option></select>
-<select id="mine" aria-label="Your list"><option value="">All videos</option><option value="s">Saved</option><option value="n">Not watched yet</option><option value="w">Watched</option></select>
-<select id="sort" aria-label="Sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="az">Name, A to Z</option><option value="pop" hidden disabled>Popular</option></select>
-<button class="act" id="pick">Pick one for me</button>
-</div></div>
 <style>
 .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;min-height:44px;margin-top:14px}
 .top p{margin:0;font-weight:600}
+.tools{display:flex;gap:8px}
+.tools select{min-height:44px;padding:0 8px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg)}
+#active{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+#active:not(:empty){padding-top:8px}
+#active button:not(.link){min-height:36px;padding:0 10px;border:0;border-radius:18px;background:var(--band);color:var(--head);font-size:14px}
+#active .link{min-height:36px;font-size:14px;padding:0 4px}
 .link{border:0;background:none;padding:0;min-height:44px;color:var(--on);text-decoration:underline;text-underline-offset:3px;text-align:start}
 #list h2{font-size:24px;padding:22px 0 8px;border-bottom:2px solid var(--line)}
 .v{display:grid;grid-template-columns:128px minmax(0,1fr) auto;gap:4px 18px;padding:14px 0;border-bottom:1px solid var(--line)}
@@ -72,19 +119,33 @@ h1{font-size:clamp(28px,5vw,40px);font-weight:600}
 .v .m{color:var(--soft);font-size:14px}
 .v.seen a,.v.seen p{color:var(--soft)}
 .b{display:flex;gap:6px;align-items:start}
-.b button{min-height:44px;min-width:78px;padding:0 10px;border:1.5px solid var(--line);border-radius:6px;background:none;font-size:15px}
+.b button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:6px;background:none;font-size:15px}
+.b svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.b [data-m=saved][aria-pressed=true] svg{fill:currentColor}
+.b [aria-pressed=false] svg{color:var(--soft)}
 .b button[aria-pressed=true]{background:var(--head);border-color:var(--head);color:var(--bg)}
 .tile{position:relative;aspect-ratio:16/9;border-radius:5px;overflow:hidden;background:color-mix(in srgb,var(--c) 17%,var(--bg));color:color-mix(in srgb,var(--c) 62%,var(--head))}
 .tile svg{position:absolute;inset:8% 34% 8% 4%;width:62%;height:84%;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .tile b{position:absolute;right:7px;bottom:4px;font:600 15px Oswald,sans-serif}
+.tile i{position:absolute;right:5px;top:5px;padding:0 5px;border-radius:3px;background:rgb(26 34 51/.78);color:#fff;font:600 12px/18px "Open Sans",sans-serif}
 .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-@media(max-width:600px){.v{grid-template-columns:92px minmax(0,1fr);column-gap:12px}.v .b{grid-column:2}.tile b{font-size:13px;right:5px;bottom:2px}}
+@media(max-width:700px){
+.top{flex-wrap:nowrap;margin-top:8px}.top p{font-size:15px}.tools select{max-width:128px;font-size:15px}.tools .act span{display:none}.top p{white-space:nowrap}.tools .act{padding:0 12px;font-size:15px;white-space:nowrap}
+#list h2{font-size:20px;padding:14px 0 6px}
+.v{grid-template-columns:96px minmax(0,1fr) 44px;column-gap:10px;padding:12px 0}
+.v a{font-size:16px}.v p{font-size:15px;line-height:1.4}.v .m{font-size:13px}
+.v .link{min-height:36px;font-size:14px}
+.b{flex-direction:column;gap:2px}.b button{border-color:transparent;padding:0;width:44px}.b button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.b button[aria-pressed=true]{background:none;border-color:transparent;color:var(--on)}.b [data-m=watched][aria-pressed=true] circle{fill:var(--on)}.b [data-m=watched][aria-pressed=true] path{stroke:var(--onink)}
+.tile b{font-size:13px;right:5px;bottom:2px}.tile i{font-size:11px;line-height:16px;top:3px;right:3px}
+}
 #more{display:block;margin:20px auto}
 .empty{padding:28px 0}
-footer{margin-top:36px;padding:18px 0 32px;border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+footer{margin-top:36px;padding:18px 0 80px;border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 footer p{margin:0 0 6px;max-width:80ch}
 </style>
-<div class="top"><p id="count" aria-live="polite">Loading the catalog…</p><button class="link" id="clear" hidden>Clear filters</button></div>
+<div class="top"><p id="count" aria-live="polite">Loading the catalog…</p><div class="tools"><select id="sort" aria-label="Sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="az">Name, A to Z</option><option value="pop" hidden disabled>Popular</option></select><button class="act" id="pick">Pick one<span> for me</span></button></div></div>
+<div id="active"></div>
 <div id="list"></div>
 <button class="act" id="more" hidden>Show more</button>
 <footer>
@@ -112,8 +173,10 @@ T:'<rect x="8" y="12" width="48" height="40" rx="3"/><path d="M8 25h48M8 38.5h48
 F:'<path d="M32 8l7 15 16 2-12 11 3 17-14-8-14 8 3-17L9 25l16-2z"/>',
 O:'<rect x="24" y="6" width="16" height="30" rx="8"/><path d="M15 28c0 11 7 17 17 17s17-6 17-17M32 45v13M22 58h20"/>',
 X:'<path d="M12 54L48 14M52 54L16 14"/><circle cx="50" cy="12" r="4"/><circle cx="14" cy="12" r="4"/>'};
-const S={q:'',y:[],a:'',k:'',g:'',m:'',o:'new',n:40};
-let IMG={},VIEWS={};
+const S={q:'',y:[],a:'',k:'',g:'',m:'',l:'',o:'new',n:40};
+let IMG={},VIEWS={},LEN={};
+const clock=s=>{const m=Math.round(s/60);return m<1?'1 min':m<60?m+' min':Math.floor(m/60)+' hr'+(m%60?' '+m%60:'')};
+const ICON={saved:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h10v14l-5-4-5 4z"/></svg>',watched:'<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M6.5 10.2l2.4 2.4 4.6-5"/></svg>'};
 let V=[],marks={},db=null,uid=null,hit=0;
 const key='pas-marks';
 try{marks=JSON.parse(localStorage.getItem(key))||{}}catch{}
@@ -125,6 +188,7 @@ function match(v,skip){
   if(skip!='a'&&S.a&&!v.a.includes(S.a))return false;
   if(S.k&&v.k!=S.k)return false;
   if(S.g&&!v.g.includes(S.g))return false;
+  if(S.l){const [a,b]=S.l.split('-').map(x=>x*60),d=LEN[v.id];if(!d||d<a||d>=b)return false}
   if(S.m=='s'&&!m.saved||S.m=='w'&&!m.watched||S.m=='n'&&m.watched)return false;
   return norm(S.q).split(/\s+/).filter(Boolean).every(t=>(ALT[t]||[t]).some(x=>v.t.includes(x)));
 }
@@ -141,12 +205,12 @@ function person(v){
 }
 function tile(v){
   const a=v.a[0],u=IMG[v.id];
-  return `<div class="tile" style="--c:${HUE[a]||'#718096'}" aria-hidden="true"><svg viewBox="0 0 64 64">${ART[a]||ART.X}</svg><b>${v.y||''}</b>${/^https:\/\//.test(u)?`<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:''}</div>`;
+  return `<div class="tile" style="--c:${HUE[a]||'#718096'}" aria-hidden="true"><svg viewBox="0 0 64 64">${ART[a]||ART.X}</svg>${LEN[v.id]?`<i>${clock(LEN[v.id])}</i>`:''}<b>${v.y||''}</b>${/^https:\/\//.test(u)?`<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:''}</div>`;
 }
 function card(v){
   const m=marks[v.id]||{},p=person(v);
-  const meta=[v.a.map(x=>AREA[x]).join(', '),v.y&&(S.o=='az'||S.o=='pop')?v.y:'',v.virt?'Virtual session':'',v.id in VIEWS?VIEWS[v.id]+' views':'',...v.g].filter(Boolean).join(', ');
-  return `<article class="v${m.watched?' seen':''}${hit==v.id?' hit':''}" data-id="${v.id}">${tile(v)}<div><a href="https://pas.org/?p=${v.id}" target="_blank" rel="noopener">${esc(v.n)}</a>${v.d?`<p>${esc(v.d)}</p>`:''}<p class="m">${esc(meta)}</p>${p&&norm(S.q)!=norm(p.p)?`<button class="link" data-p="${esc(p.p)}">${p.n} more with ${esc(p.p)}</button>`:''}</div><div class="b"><button data-m="saved" aria-pressed="${!!m.saved}">${m.saved?'Saved':'Save'}</button><button data-m="watched" aria-pressed="${!!m.watched}">Watched</button></div></article>`;
+  const meta=[v.a.map(x=>AREA[x]).join(', '),v.y&&(S.o=='az'||S.o=='pop')?v.y:'',v.virt?'Virtual session':'',v.id in VIEWS?VIEWS[v.id]+(VIEWS[v.id]==1?' view':' views'):'',...v.g].filter(Boolean).join(', ');
+  return `<article class="v${m.watched?' seen':''}${hit==v.id?' hit':''}" data-id="${v.id}">${tile(v)}<div><a href="https://pas.org/?p=${v.id}" target="_blank" rel="noopener">${esc(v.n)}</a>${v.d?`<p>${esc(v.d)}</p>`:''}<p class="m">${esc(meta)}</p>${p&&norm(S.q)!=norm(p.p)?`<button class="link" data-p="${esc(p.p)}">${p.n} more with ${esc(p.p)}</button>`:''}</div><div class="b"><button data-m="saved" aria-pressed="${!!m.saved}">${ICON.saved}<span>${m.saved?'Saved':'Save'}</span></button><button data-m="watched" aria-pressed="${!!m.watched}">${ICON.watched}<span>Watched</span></button></div></article>`;
 }
 function draw(){
   if(!V.length)return;
@@ -154,25 +218,30 @@ function draw(){
   V.forEach(v=>{tot[v.y]=(tot[v.y]||0)+1;if(match(v,'y'))yc[v.y]=(yc[v.y]||0)+1;if(match(v,'a'))v.a.forEach(a=>ac[a]=(ac[a]||0)+1)});
   const top=Math.max(1,...ys.map(y=>yc[y]||0));
   if(!$('years').children.length)$('years').innerHTML=ys.map(y=>`<button data-y="${y}">${y}<span></span></button>`).join('');
-  for(const b of $('years').children){const y=+b.dataset.y,n=yc[y]||0;b.style.height=54+Math.round(124*Math.sqrt(n/top))+'px';b.className=n?'':'zero';b.setAttribute('aria-pressed',S.y.includes(y));b.lastChild.textContent=n;b.setAttribute('aria-label',`${y}, ${n} videos`)}
+  for(const b of $('years').children){const y=+b.dataset.y,n=yc[y]||0;b.style.height=46+Math.round(($('years').clientHeight-58)*Math.sqrt(n/top))+'px';b.className=n?'':'zero';b.setAttribute('aria-pressed',S.y.includes(y));b.lastChild.textContent=n;b.setAttribute('aria-label',`${y}, ${n} videos`)}
   const x=$('areas').scrollLeft;
   $('areas').innerHTML=Object.keys(AREA).filter(a=>ac[a]||S.a==a).map(a=>`<button data-a="${a}" aria-pressed="${S.a==a}">${AREA[a]}<span>${ac[a]||0}</span></button>`).join('');
   $('areas').scrollLeft=x;
   const r=found(),shown=r.slice(0,S.n);
-  $('count').textContent=r.length==V.length?`${V.length} videos`:`${r.length} of ${V.length} videos`;
-  $('clear').hidden=!(S.q||S.y.length||S.a||S.k||S.g||S.m);
+  $('count').textContent=r.length==V.length?`${V.length} videos`:innerWidth>700?`${r.length} of ${V.length} videos`:`${r.length} video${r.length==1?'':'s'}`;
+  const lab=i=>$(i).selectedOptions[0]?.textContent.replace(/ \(\d+\)$/,'');
+  $('kind').value=S.k;$('tag').value=S.g;$('mine').value=S.m;$('len').value=S.l;$('sort').value=S.o;
+  const on=[...S.y.map(y=>['y:'+y,y]),S.a&&['a',AREA[S.a]],S.k&&['k',lab('kind')],S.g&&['g',S.g],S.l&&['l',lab('len')],S.m&&['m',lab('mine')]].filter(Boolean);
+  $('active').innerHTML=on.map(([k,t])=>`<button data-x="${esc(k)}" aria-label="Remove ${esc(t)}">${esc(t)} ×</button>`).join('')+(on.length||S.q?'<button class="link" data-x="all">Clear all</button>':'');
+  $('nf').textContent=on.filter(x=>x[0]!='a').length||'';
+  $('done').textContent=r.length?`Show ${r.length} video${r.length==1?'':'s'}`:'No videos match';
   let last=null,h='';
   for(const v of shown){if(S.o!='az'&&S.o!='pop'&&v.y!==last){last=v.y;h+=`<h2>${v.y||'Oral history interviews'}</h2>`}h+=card(v)}
   $('list').innerHTML=h||`<p class="empty">${S.m=='s'&&!S.q&&!S.a&&!S.y.length?'Nothing saved yet. Tap Save on any video to add it here.':'No videos match. Try fewer words, or clear a filter.'}</p>`;
   $('more').hidden=r.length<=S.n;
-  $('q').value!==S.q&&($('q').value=S.q);$('kind').value=S.k;$('tag').value=S.g;$('mine').value=S.m;$('sort').value=S.o;
+  $('q').value!==S.q&&($('q').value=S.q);
 }
 const go=o=>{Object.assign(S,{n:40},o);hit=0;draw()};
 async function mark(id,f){
   const m={saved:false,watched:false,...marks[id]};m[f]=!m[f];marks[id]=m;keep();
   const c=$('list').querySelector(`[data-id="${id}"]`);
   const b=c?.querySelector(`[data-m="${f}"]`);
-  if(b){b.setAttribute('aria-pressed',m[f]);if(f=='saved')b.textContent=m[f]?'Saved':'Save';else c.classList.toggle('seen',m[f])}
+  if(b){b.setAttribute('aria-pressed',m[f]);if(f=='saved')b.querySelector('span').textContent=m[f]?'Saved':'Save';else c.classList.toggle('seen',m[f])}
   if(db&&uid)try{await db.doc(`data/users/${uid}/${id}`).set({saved:m.saved,watched:m.watched})}catch{$('sync').textContent='Could not sync that change. It is kept in this browser only.'}
 }
 let timer;
@@ -183,7 +252,16 @@ $('kind').addEventListener('change',e=>go({k:e.target.value}));
 $('tag').addEventListener('change',e=>go({g:e.target.value}));
 $('mine').addEventListener('change',e=>go({m:e.target.value}));
 $('sort').addEventListener('change',e=>go({o:e.target.value}));
-$('clear').addEventListener('click',()=>go({q:'',y:[],a:'',k:'',g:'',m:''}));
+const NONE={q:'',y:[],a:'',k:'',g:'',m:'',l:''};
+$('clear2').addEventListener('click',()=>go({...NONE,y:[]}));
+$('active').addEventListener('click',e=>{const x=e.target.dataset.x;if(!x)return;x=='all'?go({...NONE,y:[]}):x[1]==':'?go({y:S.y.filter(y=>y!=x.slice(2))}):go({[x]:''})});
+$('len').addEventListener('change',e=>go({l:e.target.value}));
+const sheet=o=>{document.documentElement.classList.toggle('open',o);$('open').setAttribute('aria-expanded',o);const p=$('panel');if(o){p.setAttribute('role','dialog');p.setAttribute('aria-modal','true');draw();$('done').focus({preventScroll:true})}else{p.removeAttribute('role');p.removeAttribute('aria-modal');$('open').focus({preventScroll:true})}};
+$('open').addEventListener('click',()=>sheet(true));
+$('shade').addEventListener('click',()=>sheet(false));
+$('done').addEventListener('click',()=>{sheet(false);scrollTo(0,0)});
+addEventListener('keydown',e=>{if(e.key=='Escape'&&document.documentElement.classList.contains('open'))sheet(false)});
+matchMedia('(max-width:700px)').addEventListener('change',()=>{document.documentElement.classList.remove('open');draw()});
 $('more').addEventListener('click',()=>{S.n+=40;draw()});
 $('pick').addEventListener('click',()=>{
   const all=found(),un=all.filter(v=>!marks[v.id]?.watched),r=un.length?un:all;if(!r.length)return;
@@ -193,7 +271,7 @@ $('pick').addEventListener('click',()=>{
 $('list').addEventListener('error',e=>{if(e.target.tagName=='IMG')e.target.remove()},true);
 $('list').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.p){go({q:b.dataset.p,y:[],a:'',k:'',g:'',m:''});scrollTo(0,0)}
+  if(b.dataset.p){go({...NONE,q:b.dataset.p,y:[]});scrollTo(0,0)}
   else mark(b.closest('.v').dataset.id,b.dataset.m);
 });
 const hot=window.claude?.hot;
@@ -203,7 +281,8 @@ try{
   const r=await fetch('catalog.json');if(!r.ok)throw 0;
   V=(await r.json()).map(([id,y,a,n,d,k,virt,g=[]])=>({id,y,a:[...a],n,d,k,virt,g,t:norm([n,d,g.join(' '),[...a].map(x=>AREA[x]).join(' '),y||''].join(' '))}));
   const extra=f=>fetch(f).then(r=>r.ok?r.json():{}).catch(()=>({}));
-  [IMG,VIEWS]=await Promise.all([extra('images.json'),extra('views.json')]);
+  [IMG,VIEWS,LEN]=await Promise.all([extra('images.json'),extra('views.json'),extra('lengths.json')]);
+  $('len').hidden=!Object.keys(LEN).length;
   if(Object.keys(VIEWS).length){const p=$('sort').querySelector('[value=pop]');p.hidden=p.disabled=false}
   const gc={};V.forEach(v=>v.g.forEach(g=>gc[g]=(gc[g]||0)+1));
   $('tag').insertAdjacentHTML('beforeend',Object.keys(gc).sort().map(g=>`<option value="${esc(g)}">${esc(g)} (${gc[g]})</option>`).join(''));

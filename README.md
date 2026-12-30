@@ -20,6 +20,7 @@ Then open http://localhost:8000. Opening `index.html` directly won't work, becau
 | --- | --- |
 | `catalog.json` | One video per line: PAS id, year (0 for oral histories), area codes, name, description, session type, virtual (0 or 1), topics |
 | `images.json` | Optional pictures, `{"44523": "https://..."}`. Videos without one show a drawn tile |
+| `lengths.json` | Running times in seconds, `{"44523": 3071}`. The length filter appears once this has data |
 | `views.json` | View counts, `{"44523": 18}`. The "Popular" sort appears once this has data |
 
 The PAS id is also the link: `https://pas.org/?p=44523`.
