@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PAS video finder</title>
 <meta name="claude:search" content="A searchable index of the Percussive Arts Society (PAS) video library: PASIC clinics, concerts, Hall of Fame films and oral history interviews. Search by artist or topic, filter by year on a marimba-shaped chart, by instrument and by session type, and keep a list of saved and watched videos. Titles link to pas.org, where members sign in to watch.">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gabarito:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1f0f0b);--ink:light-dark(#2a1210,#fbeee4);--soft:light-dark(#6d524c,#cdb0a4);--line:light-dark(#e6dad5,#4a2b22);--band:light-dark(#f2b632,#4a1d14);--bandink:light-dark(#2a1210,#fff1e2);--bar:light-dark(#6e2a1f,#f2b632);--barink:light-dark(#fff,#2a1210);--on:light-dark(#1f4fd1,#9dbaff);--onink:light-dark(#fff,#10183a);--field:light-dark(#fff,#2b120c)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a2233);--ink:light-dark(#2d3748,#e6ebf3);--soft:light-dark(#5a6779,#a9b5c9);--line:light-dark(#dbe3ec,#36435c);--band:light-dark(#edf2f7,#222c42);--head:light-dark(#334466,#dfe7f5);--bar:light-dark(#6b7da3,#8496bb);--barink:light-dark(#fff,#141b2a);--cord:light-dark(#a9b7cd,#4a5a7a);--on:light-dark(#c2461b,#ff9470);--onink:light-dark(#fff,#2a1008);--field:light-dark(#fff,#1a2233)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Open Sans",system-ui,sans-serif;overflow-x:clip}
 .in{max-width:1240px;margin:auto;padding-inline:16px}
-h1,h2{font-family:Gabarito,Figtree,sans-serif;line-height:1.1;margin:0}
+h1,h2{font-family:Oswald,sans-serif;color:var(--head);line-height:1.1;margin:0}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--on);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -20,12 +20,12 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 </head>
 <body>
 <style>
-.band{background:var(--band);color:var(--bandink);padding:22px 0 16px}
-h1{font-size:clamp(28px,5vw,40px);font-weight:700}
-#q{width:100%;height:54px;margin-top:14px;padding:0 16px;font-size:18px;background:var(--field);color:var(--ink);border:2px solid var(--bandink);border-radius:4px}
+.band{background:var(--band);padding:22px 0 16px}
+h1{font-size:clamp(28px,5vw,40px);font-weight:600}
+#q{width:100%;height:54px;margin-top:14px;padding:0 16px;font-size:18px;background:var(--field);color:var(--ink);border:1.5px solid var(--line);border-radius:6px}
 #q::placeholder{color:var(--soft)}
-.keys{display:flex;gap:5px;align-items:center;overflow-x:auto;margin-top:14px;padding:5px 3px 8px;height:196px;background:linear-gradient(var(--bandink),var(--bandink)) 0 calc(50% - 20px)/100% 2px no-repeat,linear-gradient(var(--bandink),var(--bandink)) 0 calc(50% + 17px)/100% 2px no-repeat;background-attachment:local}
-.keys button{flex:1 0 44px;border:0;border-radius:3px;background:var(--bar);color:var(--barink);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:0;line-height:1.15;font-weight:600;transition:height .2s}
+.keys{display:flex;gap:5px;align-items:center;overflow-x:auto;margin-top:14px;padding:5px 3px 8px;height:196px;background:linear-gradient(var(--cord),var(--cord)) 0 calc(50% - 20px)/100% 2px no-repeat,linear-gradient(var(--cord),var(--cord)) 0 calc(50% + 17px)/100% 2px no-repeat;background-attachment:local}
+.keys button{flex:1 0 44px;border:0;border-radius:5px;background:var(--bar);color:var(--barink);font-size:15px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:0;line-height:1.15;font-weight:600;transition:height .2s}
 .keys button span{font-size:13px;font-weight:400}
 .keys button[aria-pressed=true]{background:var(--on);color:var(--onink)}
 .keys button.zero{opacity:.45}
@@ -40,13 +40,13 @@ h1{font-size:clamp(28px,5vw,40px);font-weight:700}
 <style>
 .f{padding-top:16px;display:grid;gap:12px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button,.act{min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:4px;background:none}
+.chips button,.act{min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:6px;background:none}
 .chips button span{color:var(--soft);margin-inline-start:5px;font-size:14px}
 .chips button[aria-pressed=true]{background:var(--on);border-color:var(--on);color:var(--onink)}
 .chips button[aria-pressed=true] span{color:inherit}
 .row{display:flex;flex-wrap:wrap;gap:8px}
-.row select{min-height:44px;padding:0 10px;border:1.5px solid var(--line);border-radius:4px;background:var(--bg);flex:1 1 150px;max-width:260px}
-.act{font-weight:600;border-color:var(--ink)}
+.row select{min-height:44px;padding:0 10px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);flex:1 1 150px;max-width:260px}
+.act{font-weight:600;border-color:var(--head);color:var(--head)}
 @media(max-width:600px){#areas{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:3px 16px}#areas button{flex:none}}
 </style>
 <main class="in">
@@ -63,20 +63,20 @@ h1{font-size:clamp(28px,5vw,40px);font-weight:700}
 .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;min-height:44px;margin-top:14px}
 .top p{margin:0;font-weight:600}
 .link{border:0;background:none;padding:0;min-height:44px;color:var(--on);text-decoration:underline;text-underline-offset:3px;text-align:start}
-#list h2{font-size:24px;padding:22px 0 8px;border-bottom:3px solid var(--ink)}
+#list h2{font-size:24px;padding:22px 0 8px;border-bottom:2px solid var(--line)}
 .v{display:grid;grid-template-columns:128px minmax(0,1fr) auto;gap:4px 18px;padding:14px 0;border-bottom:1px solid var(--line)}
-.v.hit{background:light-dark(#fff3cf,#4a1d14);box-shadow:-10px 0 light-dark(#fff3cf,#4a1d14),10px 0 light-dark(#fff3cf,#4a1d14)}
-.v a{font-size:18px;font-weight:600;line-height:1.3;color:inherit;text-decoration-color:var(--soft);text-underline-offset:3px}
+.v.hit{background:light-dark(#fdf0ea,#33303f);box-shadow:-10px 0 light-dark(#fdf0ea,#33303f),10px 0 light-dark(#fdf0ea,#33303f)}
+.v a{font-size:17px;font-weight:600;line-height:1.35;color:var(--head);text-decoration-color:var(--line);text-underline-offset:3px}
 .v a:hover{color:var(--on)}
 .v p{margin:3px 0 0;max-width:75ch}
 .v .m{color:var(--soft);font-size:14px}
 .v.seen a,.v.seen p{color:var(--soft)}
 .b{display:flex;gap:6px;align-items:start}
-.b button{min-height:44px;min-width:78px;padding:0 10px;border:1.5px solid var(--line);border-radius:4px;background:none;font-size:15px}
-.b button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.tile{position:relative;aspect-ratio:16/9;border-radius:3px;overflow:hidden;background:var(--c);color:#fff}
+.b button{min-height:44px;min-width:78px;padding:0 10px;border:1.5px solid var(--line);border-radius:6px;background:none;font-size:15px}
+.b button[aria-pressed=true]{background:var(--head);border-color:var(--head);color:var(--bg)}
+.tile{position:relative;aspect-ratio:16/9;border-radius:5px;overflow:hidden;background:color-mix(in srgb,var(--c) 17%,var(--bg));color:color-mix(in srgb,var(--c) 62%,var(--head))}
 .tile svg{position:absolute;inset:8% 34% 8% 4%;width:62%;height:84%;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.tile b{position:absolute;right:7px;bottom:4px;font:600 15px Gabarito,sans-serif}
+.tile b{position:absolute;right:7px;bottom:4px;font:600 15px Oswald,sans-serif}
 .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 @media(max-width:600px){.v{grid-template-columns:92px minmax(0,1fr);column-gap:12px}.v .b{grid-column:2}.tile b{font-size:13px;right:5px;bottom:2px}}
 #more{display:block;margin:20px auto}
@@ -89,7 +89,8 @@ footer p{margin:0 0 6px;max-width:80ch}
 <button class="act" id="more" hidden>Show more</button>
 <footer>
 <p>Titles open on pas.org. You need to be signed in there with a PAS membership to watch.</p>
-<p>Catalog copied from pas.org on December 29, 2026. Topics and session types are worked out from each title and description, and about 340 videos did not say enough to be given one.</p>
+<p>Catalog copied from pas.org on December 29, 2026. Topics and session types are worked out from each title and description, so some videos have neither.</p>
+<p>An unofficial fan-made index, not run by PAS.</p>
 <p id="sync">Your saved and watched marks are kept in this browser.</p>
 </footer>
 </main>
@@ -98,7 +99,7 @@ const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#
 const AREA={D:'Drumset',K:'Keyboard',E:'Percussion ensemble',W:'World',M:'Marching and rudimental',S:'Symphonic',N:'New music',T:'Technology',U:'Education',P:'Professional development',R:'Research',H:'Health and wellness',I:'Interactive drumming',V:'Diversity',F:'Hall of Fame',O:'Oral history'};
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ł/g,'l').replace(/[’‘']/g,'').replace(/drum set/g,'drumset');
 const ALT={vibes:['vibes','vibraphone'],vibraphone:['vibes','vibraphone'],vibe:['vibe','vibraphone'],pan:['steelpan','steel pan',' pan'],steelpan:['steelpan','steel pan','steel band'],mallet:['mallet','keyboard'],mallets:['mallet','keyboard'],xylo:['xylophone'],beginner:['beginner','beginning','fundamentals'],basics:['basics','fundamentals'],timpani:['timpani','timpanist']};
-const HUE={D:'#8a2f1d',K:'#7a4a12',E:'#1f4a8a',W:'#0f6b5c',M:'#9c1f3f',S:'#4b3a8c',N:'#5b2a6b',T:'#25566b',F:'#8a5a00',O:'#4a4f57'};
+const HUE={D:'#f2633a',K:'#c08a2e',E:'#4a6fb0',W:'#2f8f83',M:'#b84a62',S:'#7b68b0',N:'#8f5f9e',T:'#3d87a6',F:'#c9971f',O:'#718096'};
 const ART={
 D:'<circle cx="32" cy="42" r="14"/><circle cx="32" cy="42" r="3"/><path d="M14 30h13v9M50 30H37M10 34v22M54 30v26M4 16h18M42 14h18M13 16v14M51 14v16M23 55l-4 4M41 55l4 4"/>',
 K:'<path d="M6 14v36M15 16v32M24 18v28M33 20v24M42 22v20M51 24v16" stroke-width="6"/><path d="M4 26h54M4 38h54" stroke-width="1.6"/>',
@@ -140,7 +141,7 @@ function person(v){
 }
 function tile(v){
   const a=v.a[0],u=IMG[v.id];
-  return `<div class="tile" style="--c:${HUE[a]||'#54433d'}" aria-hidden="true"><svg viewBox="0 0 64 64">${ART[a]||ART.X}</svg><b>${v.y||''}</b>${/^https:\/\//.test(u)?`<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:''}</div>`;
+  return `<div class="tile" style="--c:${HUE[a]||'#718096'}" aria-hidden="true"><svg viewBox="0 0 64 64">${ART[a]||ART.X}</svg><b>${v.y||''}</b>${/^https:\/\//.test(u)?`<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:''}</div>`;
 }
 function card(v){
   const m=marks[v.id]||{},p=person(v);

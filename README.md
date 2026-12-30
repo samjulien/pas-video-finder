@@ -2,6 +2,8 @@
 
 A faster way to browse the 826 videos in the PAS.org library. Titles open on pas.org, where you need to be signed in to watch.
 
+Live at https://pas-video-finder.netlify.app
+
 ## Run it
 
 It's a static site with no build step:
@@ -27,4 +29,4 @@ The PAS id is also the link: `https://pas.org/?p=44523`.
 - The catalog was copied on December 29, 2026.
 - Topics and session types come from matching words in titles and descriptions. They cover about a third of the videos; many of the rest are concerts or have no description on PAS.
 - Saved and watched marks live in the browser (`localStorage`), so they don't sync between devices.
-- A GitHub Pages site is usually public even if the repo is private.
+- This is an unofficial project, not run by PAS.
