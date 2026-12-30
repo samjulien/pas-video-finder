@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PAS video finder</title>
+<meta name="claude:search" content="A searchable index of the Percussive Arts Society (PAS) video library: PASIC clinics, concerts, Hall of Fame films and oral history interviews. Search by artist or topic, filter by year on a marimba-shaped chart, by instrument and by session type, and keep a list of saved and watched videos. Titles link to pas.org, where members sign in to watch.">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gabarito:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1f0f0b);--ink:light-dark(#2a1210,#fbeee4);--soft:light-dark(#6d524c,#cdb0a4);--line:light-dark(#e6dad5,#4a2b22);--band:light-dark(#f2b632,#4a1d14);--bandink:light-dark(#2a1210,#fff1e2);--bar:light-dark(#6e2a1f,#f2b632);--barink:light-dark(#fff,#2a1210);--on:light-dark(#1f4fd1,#9dbaff);--onink:light-dark(#fff,#10183a);--field:light-dark(#fff,#2b120c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+.in{max-width:1240px;margin:auto;padding-inline:16px}
+h1,h2{font-family:Gabarito,Figtree,sans-serif;line-height:1.1;margin:0}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--on);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.band{background:var(--band);color:var(--bandink);padding:22px 0 16px}
+h1{font-size:clamp(28px,5vw,40px);font-weight:700}
+#q{width:100%;height:54px;margin-top:14px;padding:0 16px;font-size:18px;background:var(--field);color:var(--ink);border:2px solid var(--bandink);border-radius:4px}
+#q::placeholder{color:var(--soft)}
+.keys{display:flex;gap:5px;align-items:center;overflow-x:auto;margin-top:14px;padding:5px 3px 8px;height:196px;background:linear-gradient(var(--bandink),var(--bandink)) 0 calc(50% - 20px)/100% 2px no-repeat,linear-gradient(var(--bandink),var(--bandink)) 0 calc(50% + 17px)/100% 2px no-repeat;background-attachment:local}
+.keys button{flex:1 0 44px;border:0;border-radius:3px;background:var(--bar);color:var(--barink);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:0;line-height:1.15;font-weight:600;transition:height .2s}
+.keys button span{font-size:13px;font-weight:400}
+.keys button[aria-pressed=true]{background:var(--on);color:var(--onink)}
+.keys button.zero{opacity:.45}
+.hint{margin:2px 0 0;font-size:14px}
+</style>
+<header class="band"><div class="in">
+<h1>PAS video finder</h1>
+<input id="q" type="search" placeholder="Artist, topic or instrument" aria-label="Search videos" autocomplete="off" enterkeyhint="search">
+<div class="keys" id="years" role="group" aria-label="Filter by year"></div>
+<p class="hint">Each bar is a year, and longer bars have more videos. Tap one or several.</p>
+</div></header>
+<style>
+.f{padding-top:16px;display:grid;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button,.act{min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:4px;background:none}
+.chips button span{color:var(--soft);margin-inline-start:5px;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--on);border-color:var(--on);color:var(--onink)}
+.chips button[aria-pressed=true] span{color:inherit}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.row select{min-height:44px;padding:0 10px;border:1.5px solid var(--line);border-radius:4px;background:var(--bg);flex:1 1 150px;max-width:260px}
+.act{font-weight:600;border-color:var(--ink)}
+@media(max-width:600px){#areas{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:3px 16px}#areas button{flex:none}}
+</style>
+<main class="in">
+<div class="f">
+<div class="chips" id="areas" role="group" aria-label="Filter by area"></div>
+<div class="row">
+<select id="kind" aria-label="Session type"><option value="">Any session type</option><option value="c">Clinics and masterclasses</option><option value="f">FUNdamentals (basics)</option><option value="s">Concerts and showcases</option><option value="p">Panels and research</option><option value="h">Hall of Fame films</option><option value="i">Oral history interviews</option></select>
+<select id="tag" aria-label="Topic"><option value="">Any topic</option></select>
+<select id="mine" aria-label="Your list"><option value="">All videos</option><option value="s">Saved</option><option value="n">Not watched yet</option><option value="w">Watched</option></select>
+<select id="sort" aria-label="Sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="az">Name, A to Z</option><option value="pop" hidden disabled>Popular</option></select>
+<button class="act" id="pick">Pick one for me</button>
+</div></div>
+<style>
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;min-height:44px;margin-top:14px}
+.top p{margin:0;font-weight:600}
+.link{border:0;background:none;padding:0;min-height:44px;color:var(--on);text-decoration:underline;text-underline-offset:3px;text-align:start}
+#list h2{font-size:24px;padding:22px 0 8px;border-bottom:3px solid var(--ink)}
+.v{display:grid;grid-template-columns:128px minmax(0,1fr) auto;gap:4px 18px;padding:14px 0;border-bottom:1px solid var(--line)}
+.v.hit{background:light-dark(#fff3cf,#4a1d14);box-shadow:-10px 0 light-dark(#fff3cf,#4a1d14),10px 0 light-dark(#fff3cf,#4a1d14)}
+.v a{font-size:18px;font-weight:600;line-height:1.3;color:inherit;text-decoration-color:var(--soft);text-underline-offset:3px}
+.v a:hover{color:var(--on)}
+.v p{margin:3px 0 0;max-width:75ch}
+.v .m{color:var(--soft);font-size:14px}
+.v.seen a,.v.seen p{color:var(--soft)}
+.b{display:flex;gap:6px;align-items:start}
+.b button{min-height:44px;min-width:78px;padding:0 10px;border:1.5px solid var(--line);border-radius:4px;background:none;font-size:15px}
+.b button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.tile{position:relative;aspect-ratio:16/9;border-radius:3px;overflow:hidden;background:var(--c);color:#fff}
+.tile svg{position:absolute;inset:8% 34% 8% 4%;width:62%;height:84%;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.tile b{position:absolute;right:7px;bottom:4px;font:600 15px Gabarito,sans-serif}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media(max-width:600px){.v{grid-template-columns:92px minmax(0,1fr);column-gap:12px}.v .b{grid-column:2}.tile b{font-size:13px;right:5px;bottom:2px}}
+#more{display:block;margin:20px auto}
+.empty{padding:28px 0}
+footer{margin-top:36px;padding:18px 0 32px;border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+footer p{margin:0 0 6px;max-width:80ch}
+</style>
+<div class="top"><p id="count" aria-live="polite">Loading the catalog…</p><button class="link" id="clear" hidden>Clear filters</button></div>
+<div id="list"></div>
+<button class="act" id="more" hidden>Show more</button>
+<footer>
+<p>Titles open on pas.org. You need to be signed in there with a PAS membership to watch.</p>
+<p>Catalog copied from pas.org on December 29, 2026. Topics and session types are worked out from each title and description, and about 340 videos did not say enough to be given one.</p>
+<p id="sync">Your saved and watched marks are kept in this browser.</p>
+</footer>
+</main>
+<script type="module">
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const AREA={D:'Drumset',K:'Keyboard',E:'Percussion ensemble',W:'World',M:'Marching and rudimental',S:'Symphonic',N:'New music',T:'Technology',U:'Education',P:'Professional development',R:'Research',H:'Health and wellness',I:'Interactive drumming',V:'Diversity',F:'Hall of Fame',O:'Oral history'};
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ł/g,'l').replace(/[’‘']/g,'').replace(/drum set/g,'drumset');
+const ALT={vibes:['vibes','vibraphone'],vibraphone:['vibes','vibraphone'],vibe:['vibe','vibraphone'],pan:['steelpan','steel pan',' pan'],steelpan:['steelpan','steel pan','steel band'],mallet:['mallet','keyboard'],mallets:['mallet','keyboard'],xylo:['xylophone'],beginner:['beginner','beginning','fundamentals'],basics:['basics','fundamentals'],timpani:['timpani','timpanist']};
+const HUE={D:'#8a2f1d',K:'#7a4a12',E:'#1f4a8a',W:'#0f6b5c',M:'#9c1f3f',S:'#4b3a8c',N:'#5b2a6b',T:'#25566b',F:'#8a5a00',O:'#4a4f57'};
+const ART={
+D:'<circle cx="32" cy="42" r="14"/><circle cx="32" cy="42" r="3"/><path d="M14 30h13v9M50 30H37M10 34v22M54 30v26M4 16h18M42 14h18M13 16v14M51 14v16M23 55l-4 4M41 55l4 4"/>',
+K:'<path d="M6 14v36M15 16v32M24 18v28M33 20v24M42 22v20M51 24v16" stroke-width="6"/><path d="M4 26h54M4 38h54" stroke-width="1.6"/>',
+E:'<ellipse cx="18" cy="26" rx="13" ry="5"/><path d="M5 26v16c0 3 6 5 13 5s13-2 13-5V26"/><ellipse cx="46" cy="32" rx="12" ry="5"/><path d="M34 32v16c0 3 5 5 12 5s12-2 12-5V32M10 8l12 14M54 12L42 27"/>',
+W:'<ellipse cx="22" cy="14" rx="11" ry="4"/><path d="M11 14c-3 14 0 30 4 42h14c4-12 7-28 4-42"/><ellipse cx="47" cy="20" rx="9" ry="3.5"/><path d="M38 20c-2 12 0 26 3 36h12c3-10 5-24 3-36"/>',
+M:'<ellipse cx="32" cy="30" rx="22" ry="7"/><path d="M10 30v18c0 4 10 7 22 7s22-3 22-7V30M10 48l9-13 8 20 8-20 8 18 11-18M14 6l20 21M52 6L30 27"/>',
+S:'<ellipse cx="32" cy="22" rx="24" ry="7"/><path d="M8 22c0 18 10 28 24 28s24-10 24-28M18 47l-5 12M46 47l5 12M32 50v9"/>',
+N:'<path d="M32 10L10 52h40L36 18M56 20L44 40"/>',
+T:'<rect x="8" y="12" width="48" height="40" rx="3"/><path d="M8 25h48M8 38.5h48M24 12v40M40 12v40"/>',
+F:'<path d="M32 8l7 15 16 2-12 11 3 17-14-8-14 8 3-17L9 25l16-2z"/>',
+O:'<rect x="24" y="6" width="16" height="30" rx="8"/><path d="M15 28c0 11 7 17 17 17s17-6 17-17M32 45v13M22 58h20"/>',
+X:'<path d="M12 54L48 14M52 54L16 14"/><circle cx="50" cy="12" r="4"/><circle cx="14" cy="12" r="4"/>'};
+const S={q:'',y:[],a:'',k:'',g:'',m:'',o:'new',n:40};
+let IMG={},VIEWS={};
+let V=[],marks={},db=null,uid=null,hit=0;
+const key='pas-marks';
+try{marks=JSON.parse(localStorage.getItem(key))||{}}catch{}
+const keep=()=>{try{localStorage.setItem(key,JSON.stringify(marks))}catch{}};
+
+function match(v,skip){
+  const m=marks[v.id]||{};
+  if(skip!='y'&&S.y.length&&!S.y.includes(v.y))return false;
+  if(skip!='a'&&S.a&&!v.a.includes(S.a))return false;
+  if(S.k&&v.k!=S.k)return false;
+  if(S.g&&!v.g.includes(S.g))return false;
+  if(S.m=='s'&&!m.saved||S.m=='w'&&!m.watched||S.m=='n'&&m.watched)return false;
+  return norm(S.q).split(/\s+/).filter(Boolean).every(t=>(ALT[t]||[t]).some(x=>v.t.includes(x)));
+}
+function found(){
+  const r=V.filter(v=>match(v));
+  const c={new:(a,b)=>b.y-a.y,old:(a,b)=>(a.y||9999)-(b.y||9999),az:(a,b)=>a.n.localeCompare(b.n),pop:(a,b)=>(VIEWS[b.id]??-1)-(VIEWS[a.id]??-1)}[S.o];
+  return r.sort(c);
+}
+function person(v){
+  const p=v.n.split(/\s*[,(&–+/]\s*|\s+(?:and|with|featuring|feat\.)\s+/)[0].trim();
+  if(!/^\S+ \S+/.test(p)||p.length>28||/panel|committee|university|school|ensemble|showcase|marching|percussion|hit like/i.test(p))return null;
+  const t=norm(p),n=V.filter(x=>x!==v&&x.t.includes(t)).length;
+  return n?{p,n}:null;
+}
+function tile(v){
+  const a=v.a[0],u=IMG[v.id];
+  return `<div class="tile" style="--c:${HUE[a]||'#54433d'}" aria-hidden="true"><svg viewBox="0 0 64 64">${ART[a]||ART.X}</svg><b>${v.y||''}</b>${/^https:\/\//.test(u)?`<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:''}</div>`;
+}
+function card(v){
+  const m=marks[v.id]||{},p=person(v);
+  const meta=[v.a.map(x=>AREA[x]).join(', '),v.y&&(S.o=='az'||S.o=='pop')?v.y:'',v.virt?'Virtual session':'',v.id in VIEWS?VIEWS[v.id]+' views':'',...v.g].filter(Boolean).join(', ');
+  return `<article class="v${m.watched?' seen':''}${hit==v.id?' hit':''}" data-id="${v.id}">${tile(v)}<div><a href="https://pas.org/?p=${v.id}" target="_blank" rel="noopener">${esc(v.n)}</a>${v.d?`<p>${esc(v.d)}</p>`:''}<p class="m">${esc(meta)}</p>${p&&norm(S.q)!=norm(p.p)?`<button class="link" data-p="${esc(p.p)}">${p.n} more with ${esc(p.p)}</button>`:''}</div><div class="b"><button data-m="saved" aria-pressed="${!!m.saved}">${m.saved?'Saved':'Save'}</button><button data-m="watched" aria-pressed="${!!m.watched}">Watched</button></div></article>`;
+}
+function draw(){
+  if(!V.length)return;
+  const ys=[...new Set(V.map(v=>v.y))].filter(Boolean).sort((a,b)=>b-a),yc={},ac={},tot={};
+  V.forEach(v=>{tot[v.y]=(tot[v.y]||0)+1;if(match(v,'y'))yc[v.y]=(yc[v.y]||0)+1;if(match(v,'a'))v.a.forEach(a=>ac[a]=(ac[a]||0)+1)});
+  const top=Math.max(1,...ys.map(y=>yc[y]||0));
+  if(!$('years').children.length)$('years').innerHTML=ys.map(y=>`<button data-y="${y}">${y}<span></span></button>`).join('');
+  for(const b of $('years').children){const y=+b.dataset.y,n=yc[y]||0;b.style.height=54+Math.round(124*Math.sqrt(n/top))+'px';b.className=n?'':'zero';b.setAttribute('aria-pressed',S.y.includes(y));b.lastChild.textContent=n;b.setAttribute('aria-label',`${y}, ${n} videos`)}
+  const x=$('areas').scrollLeft;
+  $('areas').innerHTML=Object.keys(AREA).filter(a=>ac[a]||S.a==a).map(a=>`<button data-a="${a}" aria-pressed="${S.a==a}">${AREA[a]}<span>${ac[a]||0}</span></button>`).join('');
+  $('areas').scrollLeft=x;
+  const r=found(),shown=r.slice(0,S.n);
+  $('count').textContent=r.length==V.length?`${V.length} videos`:`${r.length} of ${V.length} videos`;
+  $('clear').hidden=!(S.q||S.y.length||S.a||S.k||S.g||S.m);
+  let last=null,h='';
+  for(const v of shown){if(S.o!='az'&&S.o!='pop'&&v.y!==last){last=v.y;h+=`<h2>${v.y||'Oral history interviews'}</h2>`}h+=card(v)}
+  $('list').innerHTML=h||`<p class="empty">${S.m=='s'&&!S.q&&!S.a&&!S.y.length?'Nothing saved yet. Tap Save on any video to add it here.':'No videos match. Try fewer words, or clear a filter.'}</p>`;
+  $('more').hidden=r.length<=S.n;
+  $('q').value!==S.q&&($('q').value=S.q);$('kind').value=S.k;$('tag').value=S.g;$('mine').value=S.m;$('sort').value=S.o;
+}
+const go=o=>{Object.assign(S,{n:40},o);hit=0;draw()};
+async function mark(id,f){
+  const m={saved:false,watched:false,...marks[id]};m[f]=!m[f];marks[id]=m;keep();
+  const c=$('list').querySelector(`[data-id="${id}"]`);
+  const b=c?.querySelector(`[data-m="${f}"]`);
+  if(b){b.setAttribute('aria-pressed',m[f]);if(f=='saved')b.textContent=m[f]?'Saved':'Save';else c.classList.toggle('seen',m[f])}
+  if(db&&uid)try{await db.doc(`data/users/${uid}/${id}`).set({saved:m.saved,watched:m.watched})}catch{$('sync').textContent='Could not sync that change. It is kept in this browser only.'}
+}
+let timer;
+$('q').addEventListener('input',e=>{clearTimeout(timer);const q=e.target.value;timer=setTimeout(()=>go({q}),120)});
+$('years').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const y=+b.dataset.y;go({y:S.y.includes(y)?S.y.filter(x=>x!=y):[...S.y,y]})});
+$('areas').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go({a:S.a==b.dataset.a?'':b.dataset.a})});
+$('kind').addEventListener('change',e=>go({k:e.target.value}));
+$('tag').addEventListener('change',e=>go({g:e.target.value}));
+$('mine').addEventListener('change',e=>go({m:e.target.value}));
+$('sort').addEventListener('change',e=>go({o:e.target.value}));
+$('clear').addEventListener('click',()=>go({q:'',y:[],a:'',k:'',g:'',m:''}));
+$('more').addEventListener('click',()=>{S.n+=40;draw()});
+$('pick').addEventListener('click',()=>{
+  const all=found(),un=all.filter(v=>!marks[v.id]?.watched),r=un.length?un:all;if(!r.length)return;
+  const v=r[Math.floor(Math.random()*r.length)];hit=v.id;S.n=Math.max(40,all.indexOf(v)+10);draw();
+  $('list').querySelector('.hit')?.scrollIntoView({block:'center'});
+});
+$('list').addEventListener('error',e=>{if(e.target.tagName=='IMG')e.target.remove()},true);
+$('list').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.p){go({q:b.dataset.p,y:[],a:'',k:'',g:'',m:''});scrollTo(0,0)}
+  else mark(b.closest('.v').dataset.id,b.dataset.m);
+});
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({...S}));
+const boot=d=>{if(d&&typeof d=='object')for(const k in S)if(k in d)S[k]=d[k];draw()};
+try{
+  const r=await fetch('catalog.json');if(!r.ok)throw 0;
+  V=(await r.json()).map(([id,y,a,n,d,k,virt,g=[]])=>({id,y,a:[...a],n,d,k,virt,g,t:norm([n,d,g.join(' '),[...a].map(x=>AREA[x]).join(' '),y||''].join(' '))}));
+  const extra=f=>fetch(f).then(r=>r.ok?r.json():{}).catch(()=>({}));
+  [IMG,VIEWS]=await Promise.all([extra('images.json'),extra('views.json')]);
+  if(Object.keys(VIEWS).length){const p=$('sort').querySelector('[value=pop]');p.hidden=p.disabled=false}
+  const gc={};V.forEach(v=>v.g.forEach(g=>gc[g]=(gc[g]||0)+1));
+  $('tag').insertAdjacentHTML('beforeend',Object.keys(gc).sort().map(g=>`<option value="${esc(g)}">${esc(g)} (${gc[g]})</option>`).join(''));
+  draw();hot?.ready?hot.ready(boot):boot(hot?.data);
+}catch{$('count').textContent='The catalog did not load. Reload the page to try again.'}
+try{
+  const [d,u]=await Promise.all([window.claude?.use('db'),window.claude?.use('user')]);
+  uid=d&&u?await u.id():null;
+  if(d&&uid){
+    db=d;let first=true;
+    d.collection('data/users/'+uid).onSnapshot(s=>{
+      if(s.metadata?.fromCache&&!s.docs.length)return;
+      const got={};s.docs.forEach(x=>{const m=x.data();got[x.id]={saved:!!m.saved,watched:!!m.watched}});
+      const local=first?Object.entries(marks).filter(([i])=>!got[i]):[];first=false;
+      const next={...Object.fromEntries(local),...got},ch=JSON.stringify(next)!=JSON.stringify(marks);marks=next;keep();
+      local.forEach(([i,m])=>d.doc(`data/users/${uid}/${i}`).set({saved:!!m.saved,watched:!!m.watched}).catch(()=>{}));
+      if(ch&&!(S.m&&document.activeElement?.closest?.('.b')))draw();
+    },()=>{});
+    $('sync').textContent='Your saved and watched marks are private to you and sync across your devices.';
+  }
+}catch{}
+</script>
+</body>
+</html>
